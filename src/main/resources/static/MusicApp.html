@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <title>Music Theory Tester</title>
+<body>
+    <h1>Scale Generator</h1>
+    <div>
+    <input id="rootNote" placeholder="Enter the root note (ex:Bb)"/>
+    </div>
+    <div>
+    <label for="majorMinor">Choose a major or minor scale</label>
+    <select id="majorMinor">
+        <option value="Major">Major</option>
+        <option value="Minor">Minor</option>
+    </select>
+    </div>
+    <div>
+        <button id="submit" onclick="submit()">Submit</button>
+    </div>
+
+    <p id="print">Click submit to generate your scale!</p>
+    <p id="result"></p>
+
+    <script>
+        async function submit(){
+            const rootNote = document.getElementById("rootNote").value;
+            const major = document.getElementById("majorMinor").value === "Major";
+            document.getElementById("print").innerHTML = `<p>You've submitted a request for a ${rootNote} ${document.getElementById("majorMinor").value}</p>`;
+
+        
+            const response = await fetch(`http://localhost:8080/api/getScale?rootNote=${encodeURIComponent(rootNote)}&major=${major}`);
+
+            
+            const scale = await response.json();
+            
+            
+            document.getElementById("result").innerHTML = `<p>Here's yovur scale: ${scale.scale}</p>`;
+
+        }
+    </script>
+</body>
+</html>
